@@ -1,7 +1,7 @@
-<Window x:Class="MaddenSaveConverter.MainWindow"
+﻿<Window x:Class="MaddenSaveConverter.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-         Title="Madden Save Converter" Height="700" Width="900"
+         Title="Football Save Editor" Height="700" Width="900"
         Background="{StaticResource BgBrush}" WindowStartupLocation="CenterScreen">
     <Grid Margin="22">
         <Grid.RowDefinitions>
@@ -13,7 +13,7 @@
 
         <!-- banner -->
         <StackPanel Grid.Row="0" Margin="0,0,0,14">
-            <TextBlock Text="Madden Save Converter" FontSize="28" FontWeight="Bold" FontFamily="Segoe UI Black"
+            <TextBlock Text="Football Save Editor" FontSize="28" FontWeight="Bold" FontFamily="Segoe UI Black"
                        Foreground="{StaticResource AccentGlowBrush}"/>
             <TextBlock Text="roster and franchise save conversion"
                        FontSize="13" Foreground="{StaticResource MutedBrush}" Margin="2,4,0,0"/>
@@ -39,7 +39,7 @@
             <StackPanel>
                 <TextBlock FontSize="11" FontWeight="SemiBold"
                            Foreground="{StaticResource AccentBrush}" Margin="0,0,0,8">
-                    <Run Text="▪ "/><Run Text="SOURCE SAVE FILE(S)"/></TextBlock>
+                    <Run Text="â–ª "/><Run Text="SOURCE SAVE FILE(S)"/></TextBlock>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -48,12 +48,12 @@
                     <TextBox x:Name="SourcePathBox" Grid.Column="0" IsReadOnly="True"
                              TextChanged="SourcePath_TextChanged" VerticalContentAlignment="Center"
                              ToolTip="Select one or more save files to convert"/>
-                    <Button x:Name="BrowseBtn" Grid.Column="1" Content="Browse…" Margin="10,0,0,0" Click="Browse_Click"/>
+                    <Button x:Name="BrowseBtn" Grid.Column="1" Content="Browseâ€¦" Margin="10,0,0,0" Click="Browse_Click"/>
                 </Grid>
 
                 <TextBlock FontSize="11" FontWeight="SemiBold"
                            Foreground="{StaticResource AccentBrush}" Margin="0,12,0,8">
-                    <Run Text="▪ "/><Run Text="OUTPUT FOLDER (OPTIONAL)"/></TextBlock>
+                    <Run Text="â–ª "/><Run Text="OUTPUT FOLDER (OPTIONAL)"/></TextBlock>
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -62,14 +62,14 @@
                     </Grid.ColumnDefinitions>
                     <TextBox x:Name="OutputDirBox" Grid.Column="0" VerticalContentAlignment="Center"
                              TextChanged="OutputDir_TextChanged" ToolTip="Leave blank to use the default saves folder for each file"/>
-                    <Button Grid.Column="1" Content="Browse…" Margin="10,0,0,0" Click="BrowseOutput_Click"/>
+                    <Button Grid.Column="1" Content="Browseâ€¦" Margin="10,0,0,0" Click="BrowseOutput_Click"/>
                     <Button Grid.Column="2" Content="Use Default" Margin="8,0,0,0" Click="ClearOutput_Click"/>
                 </Grid>
 
                 <Border x:Name="DetectPanel" Background="#00C04814" BorderBrush="{StaticResource PanelBorderBrush}"
                         BorderThickness="1" CornerRadius="3" Padding="10,8" Margin="0,12,0,0" Visibility="Collapsed">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock x:Name="DetectIcon" Text="▶" Foreground="{StaticResource AccentBrush}"
+                        <TextBlock x:Name="DetectIcon" Text="â–¶" Foreground="{StaticResource AccentBrush}"
                                    FontWeight="Bold" Margin="0,0,8,0"/>
                         <TextBlock x:Name="DetectText" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap"/>
                     </StackPanel>
@@ -126,7 +126,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBox Grid.Column="0" x:Name="StudioPathBox" IsReadOnly="True" VerticalContentAlignment="Center"
                              VerticalAlignment="Center"/>
-                    <Button Grid.Column="1" x:Name="StudioBrowseBtn" Content="Browse…" Margin="8,0,0,0" Click="StudioBrowse_Click"/>
+                    <Button Grid.Column="1" x:Name="StudioBrowseBtn" Content="Browseâ€¦" Margin="8,0,0,0" Click="StudioBrowse_Click"/>
                     <Button Grid.Column="2" x:Name="StudioOpenBtn" Content="OPEN IN STUDIO" Margin="8,0,0,0" Click="StudioOpen_Click"/>
                 </Grid>
             </Border>
@@ -150,7 +150,7 @@
                 <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
                     <TextBlock Grid.Row="0" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"
                            Foreground="{StaticResource AccentBrush}">
-                    <Run Text="▪ "/><Run Text="Season year:"/></TextBlock>
+                    <Run Text="â–ª "/><Run Text="Season year:"/></TextBlock>
                     <TextBox x:Name="SeasonYearBox" Width="70" Margin="8,0,0,0" VerticalContentAlignment="Center"/>
                     <Button x:Name="ApplySeasonBtn" Content="Set Season Year" Margin="8,0,0,0" Click="ApplySeason_Click"/>
                 </StackPanel>
@@ -168,6 +168,7 @@
             <!-- actions -->
             <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,8,0,0">
                 <Button x:Name="StudioSaveBtn" Content="SAVE CHANGED COPY" Padding="20,8" Click="StudioSave_Click" IsEnabled="False"/>
+                <Button x:Name="ExportManifestBtn" Content="EXPORT ERA MANIFEST" Padding="20,8" Margin="8,0,0,0" Click="ExportManifest_Click" IsEnabled="False"/>
                 <TextBlock x:Name="StudioNote" VerticalAlignment="Center" Margin="14,0,0,0"
                            Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" MaxWidth="480"/>
             </StackPanel>
@@ -181,7 +182,7 @@
                     <StackPanel>
                         <TextBlock Grid.Row="0" FontSize="11" FontWeight="SemiBold"
                                    Foreground="{StaticResource AccentBrush}" Margin="0,0,0,10">
-                            <Run Text="▪ "/><Run Text="SETTINGS"/></TextBlock>
+                            <Run Text="â–ª "/><Run Text="SETTINGS"/></TextBlock>
                     </StackPanel>
                 </Border>
             </StackPanel>
@@ -201,9 +202,9 @@
                 </Grid.ColumnDefinitions>
                 <TextBlock Grid.Column="0" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource MutedBrush}"
                            VerticalAlignment="Center" Margin="0,0,10,0">
-                    <Run Text="♪ BGM"/></TextBlock>
-                <Button Grid.Column="1" x:Name="BgmToggleBtn" Content="▶ Play" Padding="10,5" Click="BgmToggle_Click"/>
-                <Button Grid.Column="2" x:Name="BgmSkipBtn" Content="⏭ Skip" Padding="10,5" Margin="8,0,0,0"
+                    <Run Text="â™ª BGM"/></TextBlock>
+                <Button Grid.Column="1" x:Name="BgmToggleBtn" Content="â–¶ Play" Padding="10,5" Click="BgmToggle_Click"/>
+                <Button Grid.Column="2" x:Name="BgmSkipBtn" Content="â­ Skip" Padding="10,5" Margin="8,0,0,0"
                         Click="BgmSkip_Click" HorizontalAlignment="Left"/>
                 <TextBlock Grid.Column="3" x:Name="BgmNow" VerticalAlignment="Center"
                            Foreground="{StaticResource AccentBrush}" Text="no music tracks"
@@ -212,3 +213,4 @@
         </Border>
     </Grid>
 </Window>
+

@@ -165,6 +165,78 @@ const handlers = {
     return { table: tableName, edited: changed, applied: applied.slice(0, 200), reloadedOk: true };
   },
 
+  // Export a generation manifest (players/coaches + key visual fields) for Era Generator / FAE plugin.
+  async exportManifest(args) {
+    const { src, outPath } = args;
+    if (!fs.existsSync(src)) throw new Error('Source not found: ' + src);
+    const franchise = new FranchiseFile(src);
+    await franchise.parse();
+    await warmSchemas(franchise);
+    const ids = { Coach: 1860529246, Player: 1612938518 };
+    function lookup(name) {
+      const byId = ids[name] && franchise.tables.find(t => t.header?.uniqueId === ids[name]);
+      if (byId) return byId;
+      const ms = franchise.tables.filter(t => t.header?.name === name);
+      return ms.reduce((a, b) => (!a || (b.header?.recordCapacity || 0) > (a.header?.recordCapacity || 0) ? b : a), null);
+    }
+    const players = [];
+    const coaches = [];
+    const pt = lookup('Player');
+    if (pt) {
+      await pt.readRecords();
+      for (const r of pt.records.filter(r => !r.isEmpty)) {
+        const fn = r.FirstName ?? r.PLYR_FIRSTNAME ?? r.FNAM ?? '';
+        const ln = r.LastName ?? r.PLYR_LASTNAME ?? r.LNAM ?? '';
+        if (!String(fn + ln).trim()) continue;
+        players.push({
+          firstName: String(fn), lastName: String(ln),
+          team: String(r.TeamIndex ?? r.TEAM ?? ''),
+          position: String(r.Position ?? r.PPOS ?? ''),
+          assetName: String(r.AssetName ?? r.PLYR_ASSETNAME ?? r.GenericHeadAssetName ?? ''),
+          portraitId: r.Portrait ?? r.PLYR_PORTRAIT ?? null,
+          genericHeadAsset: String(r.GenericHeadAssetName ?? r.PLYR_GENERICHEAD ?? ''),
+          visualSource: 'save',
+          needsUniqueHead: !!String(r.AssetName ?? r.PLYR_ASSETNAME ?? '').trim(),
+          notes: 'from save'
+        });
+      }
+    }
+    const ct = lookup('Coach');
+    if (ct) {
+      await ct.readRecords();
+      for (const r of ct.records.filter(r => !r.isEmpty)) {
+        const fn = r.FirstName ?? r.CFNM ?? r.Name ?? '';
+        const ln = r.LastName ?? r.CLNM ?? '';
+        if (!String(fn + ln).trim()) continue;
+        coaches.push({
+          firstName: String(fn), lastName: String(ln),
+          team: String(r.TeamIndex ?? r.TGID ?? ''),
+          role: String(r.Position ?? r.CPOS ?? ''),
+          genericHeadAsset: String(r.AssetName ?? r.CharacterBodyType ?? r.GenericHeadAssetName ?? ''),
+          portraitId: r.Portrait ?? null,
+          visualSource: 'save',
+          notes: 'from save'
+        });
+      }
+    }
+    const manifest = {
+      schemaVersion: 1,
+      tool: 'Football Save Editor exportManifest',
+      generatedAt: new Date().toISOString(),
+      gameYear: franchise.gameYear,
+      gameType: franchise.gameType,
+      savePath: src,
+      saveType: src.toUpperCase().includes('DRAFT') ? 'CAREERDRAFT' : (src.toUpperCase().includes('CAREER') ? 'CAREER' : 'ROSTER'),
+      players, coaches,
+      summary: { players: players.length, coaches: coaches.length, unresolved: players.filter(p=>p.needsUniqueHead).length }
+    };
+    if (outPath) {
+      fs.mkdirSync(require('path').dirname(outPath), { recursive: true });
+      fs.writeFileSync(outPath, JSON.stringify(manifest, null, 2));
+    }
+    return { outPath: outPath || null, manifest };
+  },
+
   // Prove the save round-trips: open copy, save to outPath, re-open the result.
   async saveRoundTrip(args) {
     const { src, workPath, outPath } = args;

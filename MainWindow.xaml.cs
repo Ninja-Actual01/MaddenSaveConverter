@@ -1,4 +1,4 @@
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 using System.IO;
 using System.Text.Json;
 using System.Windows;
@@ -31,7 +31,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        Log("Madden Save Converter");
+        Log("Football Save Editor");
         Log("----------------------");
         Log($"M26 saves: {M26Saves}");
         Log($"M27 saves: {M27Saves}");
@@ -49,7 +49,7 @@ public partial class MainWindow : Window
     {
         _bgm ??= new BgmPlayer();
         _bgm.Toggle();
-        BgmToggleBtn.Content = _bgm.IsPlaying ? "⏸ Pause" : "▶ Play";
+        BgmToggleBtn.Content = _bgm.IsPlaying ? "â¸ Pause" : "â–¶ Play";
         BgmNow.Text = _bgm.CurrentLabel;
     }
 
@@ -57,7 +57,7 @@ public partial class MainWindow : Window
     {
         _bgm ??= new BgmPlayer();
         _bgm.Skip();
-        BgmToggleBtn.Content = _bgm.IsPlaying ? "⏸ Pause" : "▶ Play";
+        BgmToggleBtn.Content = _bgm.IsPlaying ? "â¸ Pause" : "â–¶ Play";
         BgmNow.Text = _bgm.CurrentLabel;
     }
 
@@ -151,7 +151,7 @@ public partial class MainWindow : Window
                 {
                     DetectPanel.Visibility = Visibility.Visible;
                     DetectIcon.Text = "!";
-                    DetectText.Text = $"{Path.GetFileName(path)} — unsupported or not a recognized FBCHUNKS save (Madden 26/27 roster, draft class, or franchise).";
+                    DetectText.Text = $"{Path.GetFileName(path)} â€” unsupported or not a recognized FBCHUNKS save (Madden 26/27 roster, draft class, or franchise).";
                     return;
                 }
                 infos.Add(info.Value);
@@ -160,13 +160,13 @@ public partial class MainWindow : Window
             bool mixed = infos.Select(i => i.toM27).Distinct().Count() > 1 || infos.Select(i => i.kind).Distinct(StringComparer.OrdinalIgnoreCase).Count() > 1;
             var first = infos[0];
             DetectPanel.Visibility = Visibility.Visible;
-            DetectIcon.Text = "▶";
+            DetectIcon.Text = "â–¶";
             if (infos.Count == 1)
-                DetectText.Text = $"Detected: {first.from} {first.kind} ({first.ver})   →   will convert for {first.to}";
+                DetectText.Text = $"Detected: {first.from} {first.kind} ({first.ver})   â†’   will convert for {first.to}";
             else if (!mixed)
-                DetectText.Text = $"Detected: {infos.Count} files ({first.from} {first.kind})   →   will convert for {first.to}";
+                DetectText.Text = $"Detected: {infos.Count} files ({first.from} {first.kind})   â†’   will convert for {first.to}";
             else
-                DetectText.Text = $"Detected: {infos.Count} files (mixed types/directions) — each file will be converted individually based on its detected version/type.";
+                DetectText.Text = $"Detected: {infos.Count} files (mixed types/directions) â€” each file will be converted individually based on its detected version/type.";
 
             ConvertBtn.IsEnabled = infos.Count > 0;
             ConvertBtn.Tag = mixed ? null : first.tpl;
@@ -238,11 +238,11 @@ public partial class MainWindow : Window
             if (infos.Count == 0) { OutputNote.Text = ""; return; }
             var dirs = infos.Select(i => ResolveOutputDir(i.toM27)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
             if (infos.Count == 1)
-                OutputNote.Text = $"Output → {ResolveOutputPath(infos[0].path, infos[0].toM27)}";
+                OutputNote.Text = $"Output â†’ {ResolveOutputPath(infos[0].path, infos[0].toM27)}";
             else if (dirs.Count == 1)
-                OutputNote.Text = $"Output folder → {dirs[0]} ({infos.Count} files, original names preserved)";
+                OutputNote.Text = $"Output folder â†’ {dirs[0]} ({infos.Count} files, original names preserved)";
             else
-                OutputNote.Text = $"Output → default/manual folders by file direction ({infos.Count} files)";
+                OutputNote.Text = $"Output â†’ default/manual folders by file direction ({infos.Count} files)";
         }
         catch { }
     }
@@ -285,7 +285,7 @@ public partial class MainWindow : Window
                 Log("");
                 Log($"converting: {srcPath}");
                 Log($"type:       {kind}");
-                Log($"direction:  {(toM27 ? "M26 → M27" : "M27 → M26")}");
+                Log($"direction:  {(toM27 ? "M26 â†’ M27" : "M27 â†’ M26")}");
                 Log($"template:   {tplPath}");
                 Log($"output:     {outPath}");
                 if (isDraft)
@@ -314,7 +314,7 @@ public partial class MainWindow : Window
                 bool ok = res.Success && ((isDraft || isFranchise) ? File.Exists(outPath) : RosterFile.Verify(outPath, m => Log("  " + m)));
                 if (ok)
                 {
-                    Log($"DONE → {outPath}");
+                    Log($"DONE â†’ {outPath}");
                     okCount++;
                 }
                 else
@@ -362,6 +362,7 @@ public partial class MainWindow : Window
         StudioPathBox.Text = _studioOrigPath = dlg.FileName;
         StudioStatus.Text = "Click OPEN IN STUDIO to inspect this save (as a copy).";
         StudioSaveBtn.IsEnabled = false;
+        ExportManifestBtn.IsEnabled = File.Exists(_studioOrigPath);
         TeamGrid.ItemsSource = null;
         _teams.Clear();
     }
@@ -386,7 +387,7 @@ public partial class MainWindow : Window
             // append "Edited" so it stays loadable: CAREER-2027START -> CAREER-2027STARTEdited.
             _studioOutputPath = EligibleOutputPath();
 
-            StudioStatus.Text = "Introspecting save (making a verified copy)…";
+            StudioStatus.Text = "Introspecting save (making a verified copy)â€¦";
             var intro = await Context.IntrospectAsync(_studioOrigPath, _studioWorkPath, _studioBackupPath);
             string gameYear = intro.GetProperty("gameYear").ToString();
             string gameType = intro.GetProperty("gameType").GetString();
@@ -413,6 +414,7 @@ public partial class MainWindow : Window
             }
 
             StudioSaveBtn.IsEnabled = true;
+            ExportManifestBtn.IsEnabled = true;
         }
         catch (Exception ex)
         {
@@ -436,7 +438,7 @@ public partial class MainWindow : Window
         try
         {
             StudioSaveBtn.IsEnabled = false;
-            StudioStatus.Text = "Saving changed copy…";
+            StudioStatus.Text = "Saving changed copyâ€¦";
             var result = await SaveFullAsync();
             int edited = result.GetProperty("edited").GetInt32();
             bool reloaded = result.TryGetProperty("reloadedOk", out var rl) && rl.GetBoolean();
@@ -447,6 +449,69 @@ public partial class MainWindow : Window
         {
             StudioStatus.Text = "Error saving copy: " + ex.Message;
             StudioSaveBtn.IsEnabled = true;
+        }
+    }
+
+    async void ExportManifest_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            ExportManifestBtn.IsEnabled = false;
+            var src = !string.IsNullOrWhiteSpace(_studioOrigPath) && File.Exists(_studioOrigPath) ? _studioOrigPath : StudioPathBox.Text;
+            if (string.IsNullOrWhiteSpace(src) || !File.Exists(src))
+            {
+                StudioStatus.Text = "Pick a franchise/roster save first.";
+                return;
+            }
+
+            var outPath = Path.Combine(Path.GetDirectoryName(src) ?? ".", Path.GetFileName(src) + ".era-manifest.json");
+            StudioStatus.Text = "Exporting era manifest...";
+
+            var engineCandidates = new[]
+            {
+                Path.Combine(AppContext.BaseDirectory, "FranchiseEngine", "engine.mjs"),
+                Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "FranchiseEngine", "engine.mjs"),
+                @"E:\Game stuff\mods\Repos\Repos\MaddenSaveConverter\FranchiseEngine\engine.mjs",
+            };
+            var engine = engineCandidates.FirstOrDefault(File.Exists);
+            if (engine == null)
+            {
+                StudioStatus.Text = "Could not find FranchiseEngine\\engine.mjs.";
+                return;
+            }
+
+            var psi = new System.Diagnostics.ProcessStartInfo("node", $"\"{engine}\" exportManifest --src=\"{src.Replace("\\", "/")}\" --outPath=\"{outPath.Replace("\\", "/")}\"")
+            {
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            using var proc = System.Diagnostics.Process.Start(psi);
+            if (proc == null) { StudioStatus.Text = "Failed to start node."; return; }
+            var stdoutTask = proc.StandardOutput.ReadToEndAsync();
+            var stderrTask = proc.StandardError.ReadToEndAsync();
+            await System.Threading.Tasks.Task.Run(() => proc.WaitForExit(120000));
+            var stdout = await stdoutTask;
+            var stderr = await stderrTask;
+            if (proc.ExitCode != 0)
+            {
+                StudioStatus.Text = "Manifest export failed: " + (string.IsNullOrWhiteSpace(stderr) ? stdout : stderr);
+                return;
+            }
+
+            if (File.Exists(outPath))
+                StudioStatus.Text = $"Exported era manifest: {outPath}  (load this folder in Era Generator in FAE)";
+            else
+                StudioStatus.Text = "Manifest export finished but output file was not found. " + stdout;
+        }
+        catch (Exception ex)
+        {
+            StudioStatus.Text = "Manifest export failed: " + ex.Message;
+        }
+        finally
+        {
+            ExportManifestBtn.IsEnabled = !string.IsNullOrWhiteSpace(StudioPathBox.Text);
         }
     }
 
@@ -524,3 +589,4 @@ public partial class MainWindow : Window
         base.OnClosed(e);
     }
 }
+
