@@ -1,15 +1,17 @@
-# Madden Save Converter — Dev Notes
+# Football Save Editor — Dev Notes
 
-This project provides tools for working with Madden/football game save data, including bidirectional roster conversion between **Madden 26** and **Madden 27** and **Franchise Studio** features for franchise save editing (targeting Madden 26/27 and CFB27, as supported by the current codebase).
+> Formerly **Madden Save Converter**.
+
+This project provides tools for working with Madden/football game save data, including bidirectional roster conversion between **Madden 26** and **Madden 27**, **Franchise Studio** features for franchise save editing (targeting Madden 26/27 and CFB27, as supported by the current codebase), and era manifest export for the Era Generator FAE plugin.
 
 ## For users
 
 - **Platform:** Windows (x64).
-- **Run:** Download the latest release build of `MaddenSaveConverter.exe` and run it (self-contained release builds do not require a separate .NET runtime install).
-- **GUI:** Launch the app and select source/destination roster files as prompted. The app is branded simply **Madden Save Converter**; no intro video or third-party splash branding is included.
+- **Run:** Download the latest release build of `FootballSaveEditor.exe` and run it (self-contained release builds do not require a separate .NET runtime install).
+- **GUI:** Launch the app and select source/destination roster files as prompted. The app is branded **Football Save Editor**; no intro video or third-party splash branding is included.
 - **CLI:**
   ```text
-  MaddenSaveConverter.exe --convert <source> <destination>
+  FootballSaveEditor.exe --convert <source> <destination>
   ```
 - **Roster naming/format notes:**
   - Game-readable roster files must follow the expected naming convention (e.g. `ROSTER-NAME` with a single hyphen).
@@ -19,7 +21,7 @@ This project provides tools for working with Madden/football game save data, inc
 ## For contributors / developers
 
 ### Prerequisites
-- **.NET SDK** compatible with the project target (see `MaddenSaveConverter.csproj`, currently targets `net10.0-windows`).
+- **.NET SDK** compatible with the project target (see `FootballSaveEditor.csproj`, currently targets `net10.0-windows`).
 - **Node.js** (for script-based workflows and/or franchise engine components, as applicable).
 - Git.
 

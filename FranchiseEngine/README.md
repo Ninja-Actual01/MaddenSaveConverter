@@ -2,7 +2,7 @@
 
 A Node service that wraps [`madden-franchise`](https://github.com/bep713/madden-franchise) (bep) **v4.3.6** to read and edit Madden **and** College Football 27 (CFB27) franchise/dynasty saves.
 
-> **Architecture note:** This is the "fast path" to a working editor. The C# WPF GUI (MaddenSaveConverter) invokes this service over JSON-lines on stdin/stdout. A later milestone ports this to pure C# behind the same interface.
+> **Architecture note:** This is the "fast path" to a working editor. The C# WPF GUI (Football Save Editor) invokes this service over JSON-lines on stdin/stdout. A later milestone ports this to pure C# behind the same interface.
 
 ## Interface
 

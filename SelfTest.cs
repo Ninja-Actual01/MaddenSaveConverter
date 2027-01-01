@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.IO.Compression;
 using System.Text.Json;
 using MaddenSaveConverter.Convert;
@@ -128,7 +128,7 @@ public static class SelfTest
     // template = the original M26 roster. Validates salaries migrate back into PLAY.
     static int RunReverse()
     {
-        Console.WriteLine("== Madden Save Converter self-test (reverse: M27 -> M26) ==");
+        Console.WriteLine("== Football Save Editor self-test (reverse: M27 -> M26) ==");
         try
         {
             var m27src = @"C:\Users\Ninja\AppData\Local\Temp\opencode\m26to27\ROSTER-M26CONVERTED";
@@ -174,7 +174,7 @@ public static class SelfTest
         var jsOut = @"C:\Users\Ninja\AppData\Local\Temp\opencode\m26to27\ROSTER-M26CONVERTED";
         var outPath = Path.Combine(Path.GetTempPath(), "mfc_selftest_ROSTER-2019");
 
-        Console.WriteLine("== Madden Save Converter self-test ==");
+        Console.WriteLine("== Football Save Editor self-test ==");
         try
         {
             Console.WriteLine("loading source (M26 ROSTER-2019)...");
@@ -296,3 +296,4 @@ public static class SelfTest
         return x.Raw.SequenceEqual(y.Raw);
     }
 }
+
